@@ -1,0 +1,13 @@
+{
+  "name": "gamified-learning-frontend",
+  "version": "1.0.0",
+  "description": "Gamified Learning Dashboard Frontend",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "start": "npx serve . -p 3000",
+    "build": "echo 'No build needed for static files'"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

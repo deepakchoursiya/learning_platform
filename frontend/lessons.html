@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons & Quizzes - Gamified Learning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>GameLearn
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="leaderboard.html">Leaderboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="lessons.html">Lessons</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html" onclick="logout()">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5 pt-4">
+        <div class="row">
+            <div class="col-12 mb-4">
+                <div class="text-center">
+                    <h1 class="display-4 fw-bold text-primary mb-2">
+                        <i class="fas fa-book-open me-3"></i>Lessons & Quizzes
+                    </h1>
+                    <p class="lead text-muted">Complete lessons and quizzes to earn points and badges!</p>
+                </div>
+            </div>
+
+            <!-- Subject Tabs -->
+            <div class="col-12 mb-4">
+                <ul class="nav nav-pills nav-fill" id="subjectTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active rounded-pill" id="math-tab" data-bs-toggle="pill" data-bs-target="#math" type="button">
+                            <i class="fas fa-calculator me-2"></i>Mathematics
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill" id="science-tab" data-bs-toggle="pill" data-bs-target="#science" type="button">
+                            <i class="fas fa-flask me-2"></i>Science
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill" id="english-tab" data-bs-toggle="pill" data-bs-target="#english" type="button">
+                            <i class="fas fa-book me-2"></i>English
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="col-12">
+                <div class="tab-content" id="subjectTabContent">
+                    <!-- Mathematics -->
+                    <div class="tab-pane fade show active" id="math" role="tabpanel">
+                        <div class="row g-4">
+                            <div class="col-md-6 col-lg-4">
+                                <div class="lesson-card p-4 rounded-4 h-100">
+                                    <div class="lesson-icon mb-3">
+                                        <i class="fas fa-plus-circle fa-3x text-warning"></i>
+                                    </div>
+                                    <h5 class="fw-bold">Basic Addition</h5>
+                                    <p class="text-muted">Learn the fundamentals of addition</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-warning">50 Points</span>
+                                        <span class="badge bg-success">Beginner</span>
+                                    </div>
+                                    <button class="btn btn-primary rounded-pill w-100" onclick="completeLesson('math', 'addition')">
+                                        <i class="fas fa-play me-2"></i>Start Lesson
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="lesson-card p-4 rounded-4 h-100">
+                                    <div class="lesson-icon mb-3">
+                                        <i class="fas fa-minus-circle fa-3x text-danger"></i>
+                                    </div>
+                                    <h5 class="fw-bold">Subtraction Quiz</h5>
+                                    <p class="text-muted">Test your subtraction skills</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-warning">75 Points</span>
+                                        <span class="badge bg-info">Intermediate</span>
+                                    </div>
+                                    <button class="btn btn-success rounded-pill w-100" onclick="completeQuiz('math', 'subtraction')">
+                                        <i class="fas fa-question-circle me-2"></i>Take Quiz
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="lesson-card p-4 rounded-4 h-100">
+                                    <div class="lesson-icon mb-3">
+                                        <i class="fas fa-times-circle fa-3x text-info"></i>
+                                    </div>
+                                    <h5 class="fw-bold">Multiplication</h5>
+                                    <p class="text-muted">Master multiplication tables</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-warning">100 Points</span>
+                                        <span class="badge bg-danger">Advanced</span>
+                                    </div>
+                                    <button class="btn btn-primary rounded-pill w-100" onclick="completeLesson('math', 'multiplication')">
+                                        <i class="fas fa-play me-2"></i>Start Lesson
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Science -->
+                    <div class="tab-pane fade" id="science" role="tabpanel">
+                        <div class="row g-4">
+                            <div class="col-md-6 col-lg-4">
+                                <div class="lesson-card p-4 rounded-4 h-100">
+                                    <div class="lesson-icon mb-3">
+                                        <i class="fas fa-atom fa-3x text-primary"></i>
+                                    </div>
+                                    <h5 class="fw-bold">Atoms & Molecules</h5>
+                                    <p class="text-muted">Explore the building blocks of matter</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-warning">80 Points</span>
+                                        <span class="badge bg-success">Beginner</span>
+                                    </div>
+                                    <button class="btn btn-primary rounded-pill w-100" onclick="completeLesson('science', 'atoms')">
+                                        <i class="fas fa-play me-2"></i>Start Lesson
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="lesson-card p-4 rounded-4 h-100">
+                                    <div class="lesson-icon mb-3">
+                                        <i class="fas fa-dna fa-3x text-success"></i>
+                                    </div>
+                                    <h5 class="fw-bold">Biology Quiz</h5>
+                                    <p class="text-muted">Test your knowledge of living organisms</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-warning">90 Points</span>
+                                        <span class="badge bg-info">Intermediate</span>
+                                    </div>
+                                    <button class="btn btn-success rounded-pill w-100" onclick="completeQuiz('science', 'biology')">
+                                        <i class="fas fa-question-circle me-2"></i>Take Quiz
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- English -->
+                    <div class="tab-pane fade" id="english" role="tabpanel">
+                        <div class="row g-4">
+                            <div class="col-md-6 col-lg-4">
+                                <div class="lesson-card p-4 rounded-4 h-100">
+                                    <div class="lesson-icon mb-3">
+                                        <i class="fas fa-spell-check fa-3x text-info"></i>
+                                    </div>
+                                    <h5 class="fw-bold">Grammar Basics</h5>
+                                    <p class="text-muted">Learn essential grammar rules</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-warning">60 Points</span>
+                                        <span class="badge bg-success">Beginner</span>
+                                    </div>
+                                    <button class="btn btn-primary rounded-pill w-100" onclick="completeLesson('english', 'grammar')">
+                                        <i class="fas fa-play me-2"></i>Start Lesson
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="lesson-card p-4 rounded-4 h-100">
+                                    <div class="lesson-icon mb-3">
+                                        <i class="fas fa-book-reader fa-3x text-purple"></i>
+                                    </div>
+                                    <h5 class="fw-bold">Reading Comprehension</h5>
+                                    <p class="text-muted">Improve your reading skills</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-warning">85 Points</span>
+                                        <span class="badge bg-info">Intermediate</span>
+                                    </div>
+                                    <button class="btn btn-success rounded-pill w-100" onclick="completeQuiz('english', 'reading')">
+                                        <i class="fas fa-question-circle me-2"></i>Take Quiz
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 GameLearn Dashboard. Made with ❤️ for learning!</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/app.js"></script>
+    <script src="js/lessons.js"></script>
+</body>
+</html>

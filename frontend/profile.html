@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Gamified Learning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>GameLearn
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="leaderboard.html">Leaderboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lessons.html">Lessons</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="profile.html">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html" onclick="logout()">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5 pt-4">
+        <div class="row">
+            <!-- Profile Header -->
+            <div class="col-12 mb-4">
+                <div class="profile-header p-4 rounded-4 text-white text-center">
+                    <div class="profile-avatar mb-3">
+                        <i class="fas fa-user-circle fa-5x"></i>
+                    </div>
+                    <h2 class="fw-bold mb-2" id="profileName">Student Name</h2>
+                    <p class="lead mb-0" id="profileEmail">student@example.com</p>
+                    <div class="mt-3">
+                        <span class="badge bg-warning fs-6 me-2">Level <span id="studentLevel">1</span></span>
+                        <span class="badge bg-success fs-6">Rank #<span id="studentRank">-</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-lg rounded-4 h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                        <h3 class="fw-bold" id="profilePoints">0</h3>
+                        <p class="text-muted mb-0">Total Points</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-lg rounded-4 h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-medal fa-3x text-success mb-3"></i>
+                        <h3 class="fw-bold" id="profileBadges">0</h3>
+                        <p class="text-muted mb-0">Badges Earned</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-lg rounded-4 h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calendar-check fa-3x text-info mb-3"></i>
+                        <h3 class="fw-bold" id="profileStreak">0</h3>
+                        <p class="text-muted mb-0">Day Streak</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Badges -->
+            <div class="col-lg-8 mb-4">
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-header bg-gradient-success text-white rounded-top-4">
+                        <h5 class="mb-0"><i class="fas fa-trophy me-2"></i>Badge Collection</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="allBadges" class="row g-3">
+                            <!-- All badges will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievement Timeline -->
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-header bg-gradient-info text-white rounded-top-4">
+                        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentActivity">
+                            <div class="activity-item d-flex align-items-center mb-3">
+                                <div class="activity-icon me-3">
+                                    <i class="fas fa-star text-warning"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0 fw-bold">Earned 50 points</p>
+                                    <small class="text-muted">Math Quiz - 2 hours ago</small>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex align-items-center mb-3">
+                                <div class="activity-icon me-3">
+                                    <i class="fas fa-medal text-success"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0 fw-bold">New Badge Unlocked!</p>
+                                    <small class="text-muted">Math Master - Yesterday</small>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex align-items-center">
+                                <div class="activity-icon me-3">
+                                    <i class="fas fa-book text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0 fw-bold">Completed Lesson</p>
+                                    <small class="text-muted">Science Basics - 2 days ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 GameLearn Dashboard. Made with ❤️ for learning!</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
